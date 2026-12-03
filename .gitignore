@@ -1,0 +1,17 @@
+# Build outputs
+phone-app/app/build/
+tv-app/app/build/
+phone-app/.gradle/
+tv-app/.gradle/
+phone-app/build/
+tv-app/build/
+
+# Android Studio
+*.iml
+.idea/
+local.properties
+*.DS_Store
+
+# Keystore
+*.jks
+*.keystore

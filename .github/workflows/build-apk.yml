@@ -19,7 +19,9 @@ jobs:
           distribution: 'temurin'
 
       - name: Grant Gradle permission
-        run: chmod +x phone-app/gradlew
+        run: |
+          sed -i 's/\r$//' phone-app/gradlew
+          chmod +x phone-app/gradlew
 
       - name: Build Phone APK
         run: |
@@ -46,7 +48,9 @@ jobs:
           distribution: 'temurin'
 
       - name: Grant Gradle permission
-        run: chmod +x tv-app/gradlew
+        run: |
+          sed -i 's/\r$//' tv-app/gradlew
+          chmod +x tv-app/gradlew
 
       - name: Build TV APK
         run: |

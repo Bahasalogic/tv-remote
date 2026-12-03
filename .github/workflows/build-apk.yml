@@ -18,9 +18,6 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v4
-
       - name: Grant Gradle permission
         run: chmod +x phone-app/gradlew
 
@@ -47,9 +44,6 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v4
 
       - name: Grant Gradle permission
         run: chmod +x tv-app/gradlew

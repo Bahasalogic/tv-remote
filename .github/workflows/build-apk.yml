@@ -20,24 +20,21 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          cmdline-tools-version: 11076708
+          accept-android-sdk-licenses: true
 
-      - name: Install Gradle 8.4
+      - name: Install Android platform
         run: |
-          wget -q https://services.gradle.org/distributions/gradle-8.4-bin.zip -O /tmp/gradle.zip
-          unzip -q /tmp/gradle.zip -d /opt/gradle
-          echo "/opt/gradle/gradle-8.4/bin" >> $GITHUB_PATH
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
-      - name: Generate gradlew untuk phone-app
-        run: |
-          cd phone-app
-          gradle wrapper --gradle-version=8.4 --distribution-type=bin
-          chmod +x gradlew
-          ls -la gradlew
+      - name: Make gradlew executable
+        run: chmod +x phone-app/gradlew
 
       - name: Build Phone APK
         run: |
           cd phone-app
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          ./gradlew assembleDebug --no-daemon
 
       - name: Upload Phone APK
         uses: actions/upload-artifact@v4
@@ -60,24 +57,21 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          cmdline-tools-version: 11076708
+          accept-android-sdk-licenses: true
 
-      - name: Install Gradle 8.4
+      - name: Install Android platform
         run: |
-          wget -q https://services.gradle.org/distributions/gradle-8.4-bin.zip -O /tmp/gradle.zip
-          unzip -q /tmp/gradle.zip -d /opt/gradle
-          echo "/opt/gradle/gradle-8.4/bin" >> $GITHUB_PATH
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
-      - name: Generate gradlew untuk tv-app
-        run: |
-          cd tv-app
-          gradle wrapper --gradle-version=8.4 --distribution-type=bin
-          chmod +x gradlew
-          ls -la gradlew
+      - name: Make gradlew executable
+        run: chmod +x tv-app/gradlew
 
       - name: Build TV APK
         run: |
           cd tv-app
-          ./gradlew assembleDebug --no-daemon --stacktrace
+          ./gradlew assembleDebug --no-daemon
 
       - name: Upload TV APK
         uses: actions/upload-artifact@v4
